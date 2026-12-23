@@ -82,3 +82,30 @@ Score each 0–2: owner handles quotes; sends several quotes weekly; follows up 
 - Dust Bunny quote options/contact: https://www.dustbunny.net.au/about
 - Cheap And Best Cleaning listing: https://www.google.com/maps/search/?api=1&query=Cheap+And+Best+Cleaning+Melbourne
 - Follow-up rationale: https://www.trustedcleaner.com.au/downloads/ProfitablePricing.pdf
+
+## Second research pass — stronger owner-run fit signals (23 Dec 2026)
+
+The first prospect batch contained several businesses whose size/workflow was uncertain. This second pass prioritises public first-party evidence that the owner handles the quote or that the business is explicitly owner-operated. These are better research targets; none is a confirmed user.
+
+| Priority | Business | Public fit signal | Contact / source |
+|---|---|---|---|
+| A1 | R & L Cleaning Services Melbourne | First-party site calls it family-run and owner-operated: customers deal directly with the operators; services include end-of-lease, carpet and general cleaning. This is the clearest match for a simple manual quote tracker. | https://www.rlcleaningmelb.com.au/ |
+| A2 | Osso Cleaning (Preston) | First-party About page says owner-run start-to-finish and "the person who quotes your job is responsible for it"; free site visits and written quotes create a clear quote workflow. | 0480 010 147; hello@ossocleaning.com.au; https://ossocleaning.com.au/about/ |
+| A3 | Green Lion Carpet Clean (Melbourne west) | Public business profile describes Jin doing every job himself; single-operator carpet/upholstery work is a strong potential fit, though verify quote volume. | 03 4328 5637; info@greenlioncarpetclean.com.au; https://greenlioncarpetclean.com.au/ |
+| A4 | South Clean (Melbourne / Mornington Peninsula) | Mobile specialist; says a customer can usually get a price during the phone conversation and handles end-of-lease and carpet work. Potentially high quote frequency, but may have a simple existing process. | 0422 760 084; https://southclean.com.au/contact/ |
+| A5 | Steam Cleaning Kings (Melbourne) | First-party site says family-owned, free no-obligation quote, carpet/upholstery/end-of-lease work. Owner/quote-handler identity not confirmed. | 0466 214 763; info@steamcleaningkings.com.au; https://steamcleaningkings.com.au/ |
+| A6 | G Rossi Cleaning Services (Southbank) | Local listing suggests a small owner-operator-style business with 23 reviews; strong size signal but direct contact details need first-party verification. | Verify contact route before any approach. |
+| A7 | Myom Cleaning Services (Carnegie) | First-party site says family-owned and operated; domestic, office, carpet and end-of-lease services. Ask whether the owner handles quotes. | 0452 524 482; info@myomcleaningservices.com.au; https://myomcleaningservices.com.au/ |
+
+### Refined target order
+
+Start with R & L, Osso, and Green Lion. They have the strongest public owner-operated signals. South Clean and Steam Cleaning Kings are second tier. Do not spend time on larger multi-team firms until the MVP has demonstrated value with one-person or family-run operators.
+
+### What to validate before demo
+
+Ask only these three discovery questions:
+1. "Roughly how many quote requests do you handle in a typical week?"
+2. "After you send a price, how do you remember who needs a follow-up?"
+3. "Would a simple list that flags unanswered quotes be useful, or does your current system already do this?"
+
+Do not assume that owner-operated means manual quoting; qualify the workflow before presenting the product. The contact information above is public research data, not marketing consent. Follow the permission-first call approach and applicable Australian telemarketing / Do Not Call requirements.
