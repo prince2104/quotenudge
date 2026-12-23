@@ -17,8 +17,8 @@
 <div class="stat"><small>Won value</small><b id="wonValue">$0</b></div>
 <div class="stat"><small>Win rate</small><b id="winRate">0%</b></div>
 </section>
-<section class="panel"><div class="panelhead"><h2>Quotes</h2><div class="actions"><input id="search" placeholder="Search customer or service…" style="width:220px"><button class="btn secondary small" id="exportBtn">Export CSV</button></div></div>
-<div class="tablewrap"><table><thead><tr><th>Customer / service</th><th>Amount</th><th>Sent</th><th>Status</th><th>Follow-up</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><div class="notice">Follow-ups are flagged after 3 days for quotes marked Sent. Data stays in this browser on this device.</div></section>
+<section class="panel"><div class="panelhead"><h2>Quotes</h2><div class="actions"><input id="search" placeholder="Search customer or service…" style="width:220px"><button class="btn secondary small" id="exportBtn">Export CSV</button><button class="btn secondary small" id="backupBtn">Backup data</button><button class="btn secondary small" id="restoreBtn">Restore backup</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></div>
+<div class="tablewrap"><table><thead><tr><th>Customer / service</th><th>Amount</th><th>Sent</th><th>Status</th><th>Follow-up</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><div class="notice">Follow-ups are flagged after 3 days for quotes marked Sent. Data stays in this browser on this device. Use Backup data regularly to save a copy before clearing browser data or changing devices.</div></section>
 <div class="grid">
 <section class="panel" id="editor"><div class="panelhead"><h2 id="formTitle">Add a quote</h2><button class="btn secondary small" id="closeBtn">Close</button></div>
 <form id="quoteForm"><input type="hidden" id="quoteId"><div class="formgrid">
@@ -37,7 +37,7 @@
 <script>
 const $=id=>document.getElementById(id), key='quotenudge_quotes_v1';
 const demoIds=new Set(['q1','q2','q3']);
-let stored=JSON.parse(localStorage.getItem(key)||'null');
+let stored=null;try{stored=JSON.parse(localStorage.getItem(key)||'null')}catch(e){stored=null;alert('Your saved quote data could not be read. If you have a JSON backup, use Restore backup.');}
 let quotes=Array.isArray(stored)?stored.filter(q=>!(demoIds.has(q.id)&&(
 (q.id==='q1'&&q.customer==='Alex Morgan'&&Number(q.amount)===240)||
 (q.id==='q2'&&q.customer==='Jordan Blake'&&Number(q.amount)===620)||
@@ -58,6 +58,9 @@ $('quoteForm').addEventListener('submit',e=>{e.preventDefault();let id=$('quoteI
 $('newBtn').onclick=()=>{reset();$('editor').scrollIntoView({behavior:'smooth'})};$('closeBtn').onclick=$('cancelBtn').onclick=reset;$('search').oninput=render;$('pickQuote').onchange=makeMessage;$('tone').onchange=makeMessage;
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('message').textContent);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy message',1500)}catch(e){alert('Clipboard access unavailable. Select and copy the message manually.')}};
 $('emailBtn').onclick=()=>{let q=quotes.find(x=>x.id===$('pickQuote').value);if(!q?.email){alert('Add a customer email to this quote first.');return}location.href='mailto:'+encodeURIComponent(q.email)+'?subject='+encodeURIComponent('Following up on your '+q.service+' quote')+'&body='+encodeURIComponent($('message').textContent)};
+$('backupBtn').onclick=()=>{let payload={format:'quotenudge-backup',version:1,exportedAt:new Date().toISOString(),quotes};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quotenudge-backup-'+dateOffset(0)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let file=e.target.files?.[0];if(!file)return;try{let parsed=JSON.parse(await file.text());let rows=Array.isArray(parsed)?parsed:parsed?.quotes;if(!Array.isArray(rows)||!rows.every(q=>q&&typeof q==='object'&&typeof q.customer==='string'&&typeof q.service==='string'&&Number.isFinite(Number(q.amount))&&typeof q.sent==='string'&&['Sent','Draft','Won','Lost'].includes(q.status)))throw new Error('Invalid backup format');if(!confirm('Restore '+rows.length+' quotes? This replaces the quotes currently saved in this browser.'))return;quotes=rows.map(q=>({id:String(q.id||('q'+Date.now()+Math.random())),customer:q.customer.slice(0,200),service:q.service.slice(0,200),amount:Number(q.amount),sent:q.sent,email:String(q.email||''),status:q.status,notes:String(q.notes||'')}));save();alert('Backup restored successfully.');}catch(err){alert('Could not restore this file. Please choose a valid QuoteNudge JSON backup.')}finally{e.target.value=''}};
 $('exportBtn').onclick=()=>{let cols=['customer','service','amount','sent','email','status','notes'];let csv=[cols.join(','),...quotes.map(q=>cols.map(k=>'"'+String(q[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='quotenudge-quotes.csv';a.click();URL.revokeObjectURL(a.href)};
 $('sent').value=dateOffset(0);render();
 </script></body></html>
