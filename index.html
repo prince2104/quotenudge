@@ -24,7 +24,7 @@
 <form id="quoteForm"><input type="hidden" id="quoteId"><div class="formgrid">
 <div><label for="customer">Customer name *</label><input id="customer" required placeholder="Alex Morgan"></div>
 <div><label for="service">Service *</label><input id="service" required placeholder="Deep home clean"></div>
-<div><label for="amount">Quote amount (USD) *</label><input id="amount" type="number" min="0" step=".01" required placeholder="250"></div>
+<div><label for="amount">Quote amount (AUD) *</label><input id="amount" type="number" min="0" step=".01" required placeholder="250"></div>
 <div><label for="sent">Date sent *</label><input id="sent" type="date" required></div>
 <div><label for="email">Customer email</label><input id="email" type="email" placeholder="alex@example.com"></div>
 <div><label for="status">Status</label><select id="status"><option>Sent</option><option>Draft</option><option>Won</option><option>Lost</option></select></div>
@@ -37,12 +37,12 @@
 <script>
 const $=id=>document.getElementById(id), key='quotenudge_quotes_v1';
 let quotes=JSON.parse(localStorage.getItem(key)||'null')||[
-{id:'q1',customer:'Jamie Lee',service:'Move-out cleaning',amount:320,sent:dateOffset(4),email:'',status:'Sent',notes:'Two-bedroom apartment'},
-{id:'q2',customer:'Taylor Reed',service:'Office cleaning',amount:480,sent:dateOffset(1),email:'',status:'Won',notes:''},
-{id:'q3',customer:'Morgan Chen',service:'Carpet steam cleaning',amount:185,sent:dateOffset(6),email:'',status:'Draft',notes:''}
+{id:'q1',customer:'Alex Morgan',service:'Standard home cleaning',amount:240,sent:dateOffset(4),email:'',status:'Sent',notes:'Two-bedroom apartment'},
+{id:'q2',customer:'Jordan Blake',service:'Commercial cleaning',amount:620,sent:dateOffset(1),email:'',status:'Won',notes:''},
+{id:'q3',customer:'Casey Nguyen',service:'Carpet steam cleaning',amount:180,sent:dateOffset(6),email:'',status:'Draft',notes:''}
 ];
 function dateOffset(n){let d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
-function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n)||0)}
+function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'AUD',maximumFractionDigits:2}).format(Number(n)||0)}
 function due(q){return q.status==='Sent'&&Math.floor((new Date(dateOffset(0))-new Date(q.sent+'T00:00:00'))/86400000)>=3}
 function save(){localStorage.setItem(key,JSON.stringify(quotes));render()}
 function render(){let open=quotes.filter(q=>q.status==='Sent'||q.status==='Draft'),won=quotes.filter(q=>q.status==='Won'),closed=quotes.filter(q=>q.status==='Won'||q.status==='Lost');$('openValue').textContent=money(open.reduce((a,q)=>a+Number(q.amount),0));$('dueCount').textContent=quotes.filter(due).length;$('wonValue').textContent=money(won.reduce((a,q)=>a+Number(q.amount),0));$('winRate').textContent=(closed.length?Math.round(won.length/closed.length*100):0)+'%';let term=$('search').value.toLowerCase();let shown=quotes.filter(q=>(q.customer+' '+q.service).toLowerCase().includes(term));$('rows').innerHTML=shown.length?shown.map(q=>'<tr><td><strong>'+esc(q.customer)+'</strong><br><span class="muted">'+esc(q.service)+'</span></td><td>'+money(q.amount)+'</td><td>'+q.sent+'</td><td><span class="pill '+q.status+'">'+q.status+'</span></td><td>'+(due(q)?'<span class="pill Sent">Due now</span>':'—')+'</td><td><div class="actions"><button class="btn secondary small" onclick="editQuote(\''+q.id+'\')">Edit</button><button class="btn danger small" onclick="removeQuote(\''+q.id+'\')">Delete</button></div></td></tr>').join(''):'<tr><td colspan="6" class="empty">No quotes found. Add your first quote to get started.</td></tr>';$('pickQuote').innerHTML=quotes.length?quotes.map(q=>'<option value="'+q.id+'">'+esc(q.customer)+' — '+esc(q.service)+'</option>').join(''):'<option value="">No quotes yet</option>';makeMessage()}
